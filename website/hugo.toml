@@ -1,0 +1,197 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'OpenAstroTech & Astophoto stuff'
+theme = 'hugo-theme-next'
+
+[params]
+mainSections = ['posts']
+yearFormat = '2006'
+monthFormat = '01-02'
+dateFormat = '2006-01-02'
+timeFormat = '2006-01-02 15:04:05 -07:00'
+scheme = 'Gemini'
+darkmode = false
+author = 'pbarthelemy'
+description = ''
+keywords = ''
+mobileLayoutEconomy = true
+customLogo = '/imgs/coat-ui-desktop.png'
+
+[params.bodyScrollbar]
+overlay = false
+stable = true
+
+[params.themeColor]
+light = '#000d3d'
+dark = '#000d3d'
+
+[params.bookmark]
+enable = true
+color = '#37c6c0'
+
+[params.menuSets]
+badges = true
+
+[params.footer]
+
+[params.footer.icon]
+color = '#ff0000'
+animated = false
+
+[params.footer.beian]
+enable = false
+
+[params.font]
+enable = false
+
+[params.font.global]
+size = 1
+
+[params.font.headings]
+size = 1.625
+
+[params.font.title]
+size = 1.375
+
+[params.codeblock]
+copyBtn = true
+style = 'mac'
+maxHeight = 200
+
+[params.sidebar]
+offset = 12
+padding = 18
+position = 'left'
+width = 256
+display = 'post'
+
+[params.motion]
+enable = false
+
+[params.motion.transition]
+sidebar = 'fadeInUp'
+collHeader = 'slideInRight'
+postBlock = 'fadeIn'
+postBody = 'fadeInDown'
+postHeader = 'fadeInDown'
+
+[params.backTop]
+enable = true
+scrollpercent = true
+sidebar = false
+
+[params.avatar]
+rounded = true
+rotated = false
+url = '/imgs/avatar.png'
+
+[params.siteState]
+basic = true
+
+[params.siteState.views]
+enable = false
+
+[params.socialIcons]
+enable = true
+iconsOnly = false
+transition = true
+
+[params.linksSets]
+layout = 'inline'
+title = 'Links'
+icon = 'fa fa-globe'
+
+[params.toc]
+enable = true
+number = true
+expandAll = false
+wrap = false
+
+[params.creativeCommons]
+post = false
+
+[params.postEdit]
+enable = false
+
+[params.postMeta]
+itemText = true
+created = true
+categories = true
+wordCount = true
+readTime = true
+
+[params.rewardSets]
+animation = true
+
+[params.postFooter]
+tagIcon = true
+endLineTip = ''
+
+[params.share]
+enable = false
+
+[params.postAlerts.info]
+color = '#4A90E2'
+
+[params.postAlerts.note]
+color = '#17A2B8'
+
+[params.postAlerts.help]
+color = '#967ADC'
+
+[params.postAlerts.error]
+color = '#DC3545'
+
+[params.postAlerts.warning]
+color = '#F39C12'
+
+[params.postAlerts.success]
+color = '#32CD32'
+
+[params.postAlerts.important]
+color = '#007BFF'
+
+[params.textAlign]
+desktop = 'justify'
+mobile = 'justify'
+
+[params.note]
+icons = true
+lightBgOffset = 0
+style = 'simple'
+
+[params.tabs.transition]
+labels = true
+tabs = false
+
+[params.readingProgress]
+start = 'left'
+color = '#37c6c0'
+enable = true
+height = '3px'
+position = 'top'
+reversed = false
+
+[params.pdf]
+enable = false
+height = '500px'
+
+[params.algoliaSearch]
+enable = false
+
+[params.localSearch]
+enable = false
+
+[params.gitter]
+enable = false
+
+[params.comments]
+enable = false
+
+[params.analytics]
+
+[params.vendors]
+plugins = 'local'
+
+[params.githubBanner]
+enable = false
