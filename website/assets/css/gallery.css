@@ -1,0 +1,57 @@
+/* Thumbnail gallery used by the {{< gallery >}} shortcode */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--gallery-min, 160px), 1fr));
+  gap: 8px;
+  margin: 1em 0;
+}
+
+.gallery a.gallery-item {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  border-bottom: none;          /* the theme underlines links */
+  background: #000;
+  line-height: 0;
+}
+
+.gallery a.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.gallery a.gallery-item:hover img,
+.gallery a.gallery-item:focus-visible img {
+  transform: scale(1.05);
+  opacity: .9;
+}
+
+.gallery .gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 8px;
+  font-size: .8em;
+  line-height: 1.4;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .7));
+  text-align: left;
+}
+
+/* layout="strip": one horizontally scrolling row (carousel-like) */
+.gallery.gallery-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+
+.gallery.gallery-strip a.gallery-item {
+  flex: 0 0 var(--gallery-min, 160px);
+  scroll-snap-align: start;
+}

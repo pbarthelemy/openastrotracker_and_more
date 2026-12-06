@@ -1,0 +1,100 @@
+{{- /*
+  Image gallery with thumbnails; clicking a thumbnail opens a GLightbox
+  slideshow (arrows, keyboard, swipe, zoom).
+
+  Usage:
+    {{< gallery dir="images/m31" >}}
+    {{< gallery dir="images/m31" thumb="300x300" layout="strip" captions="true" >}}
+
+  Parameters (all optional):
+    dir       folder holding the images: first looked up in the page bundle
+              (next to index.md / _index.md), then in the site's assets/ folder.
+              Default: all images of the page bundle.
+    thumb     thumbnail size, cropped to fill (default "400x300").
+    full      maximum size of the enlarged image (default "2400x2400");
+              smaller images are left untouched.
+    layout    "grid" (default) or "strip" (one horizontally scrolling row).
+    min       minimum thumbnail width on screen (default "160px").
+    captions  "true" to show file names as captions when no title is set.
+
+  Captions: set a title (and optional description) per image in the page's
+  front matter:
+    resources:
+      - src: images/m31/m31-final.jpg
+        title: M31, 3h integration
+        params:
+          description: Canon 550D, 50 x 180s
+*/ -}}
+{{- $dir := .Get "dir" | default "" -}}
+{{- $thumb := .Get "thumb" | default "400x300" -}}
+{{- $full := .Get "full" | default "2400x2400" -}}
+{{- $layout := .Get "layout" | default "grid" -}}
+{{- $min := .Get "min" | default "160px" -}}
+{{- $showNames := eq (.Get "captions" | default "false") "true" -}}
+
+{{- $pattern := cond (eq $dir "") "**" (printf "%s/**" (strings.TrimSuffix "/" $dir)) -}}
+{{- $found := .Page.Resources.Match $pattern -}}
+{{- if not $found -}}
+  {{- $found = resources.Match $pattern -}}
+{{- end -}}
+{{- $images := slice -}}
+{{- range $found -}}
+  {{- if eq .MediaType.MainType "image" -}}
+    {{- $images = $images | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $images = sort $images "Name" -}}
+
+{{- if not $images -}}
+  {{- warnf "gallery shortcode: no images found for dir=%q in %s" $dir .Page.File.Path -}}
+{{- else -}}
+
+{{- /* Load CSS + JS once per page */ -}}
+{{- if not (.Page.Store.Get "glightboxLoaded") -}}
+  {{- .Page.Store.Set "glightboxLoaded" true -}}
+  {{- $css := slice (resources.Get "vendor/glightbox/glightbox.min.css") (resources.Get "css/gallery.css") | resources.Concat "css/gallery.bundle.css" | minify | fingerprint -}}
+  {{- $js := resources.Get "vendor/glightbox/glightbox.min.js" | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    var lb;
+    function initGallery() {
+      if (lb) lb.destroy();
+      lb = GLightbox({ selector: '.glightbox', loop: true, touchNavigation: true, zoomable: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGallery);
+    else initGallery();
+    document.addEventListener('pjax:success', initGallery);
+  })();
+</script>
+{{- end -}}
+
+{{- $group := printf "gallery-%d" .Ordinal -}}
+<div class="gallery{{ if eq $layout "strip" }} gallery-strip{{ end }}" style="--gallery-min: {{ $min | safeCSS }}">
+  {{- range $images -}}
+    {{- $processable := not (in (slice "svg" "gif") .MediaType.SubType) -}}
+    {{- $big := . -}}
+    {{- $small := . -}}
+    {{- if $processable -}}
+      {{- $big = .Fit (printf "%s q85" $full) -}}
+      {{- if and (le .Width $big.Width) (le .Height $big.Height) -}}{{- $big = . -}}{{- end -}}
+      {{- $small = .Fill (printf "%s Center q80" $thumb) -}}
+    {{- end -}}
+    {{- /* Resource .Title defaults to its path: only use it when set explicitly */ -}}
+    {{- $title := cond (ne .Title .Name) .Title "" -}}
+    {{- if and (not $title) $showNames -}}
+      {{- $title = path.BaseName .Name | replaceRE "[-_]+" " " -}}
+    {{- end -}}
+    {{- $desc := .Params.description | default "" -}}
+  <a class="gallery-item glightbox" href="{{ $big.RelPermalink }}" data-gallery="{{ $group }}"
+     {{- with $title }} data-title="{{ . }}"{{ end }}
+     {{- with $desc }} data-description="{{ . }}"{{ end }}>
+    <img src="{{ $small.RelPermalink }}"
+         {{- if $processable }} width="{{ $small.Width }}" height="{{ $small.Height }}"{{ end }}
+         alt="{{ $title | default (path.BaseName .Name) }}" loading="lazy" decoding="async">
+    {{- with $title }}<span class="gallery-caption">{{ . }}</span>{{ end }}
+  </a>
+  {{- end }}
+</div>
+{{- end -}}

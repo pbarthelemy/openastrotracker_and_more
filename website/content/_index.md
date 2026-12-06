@@ -4,15 +4,15 @@ title: Home
 
 ## OpenAstrophoto stuff
 
-This is the home page for a set of various utilities I wrote to support my begiinings in astrophotography.
+This is the home page for a set of various utilities I wrote to support my beginnings in astrophotography.
 
-|||
+|Utility&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;||
 |---|---|
 |**oatcontrol_xplatform**|an OATcontrol-like app for macOS, Linux and Android|
-|**libcoat**|a generic SDK to control the the OAT mount usib the USB LX200 protocol. Use to build non own application, like oatcontrol_xplatform|
-|**basic_dslr_capture**|a app to control a DSLR with USB, using the official EDSDK for Canon camera and the generi libgphoto2 for other makes|
-|**astroberry_wifi**|support of the wifi USB dongle for astroberry : use it to access internet while using the onboard wifi to connect to the astroberry; avoid using a portable router|
-|oatcontrol_py|An unmaintained pure Python version of _oatcontrol_xplatform_ (pySerial, Textual, tkinter)|
+|**libcoat**|a generic SDK to control the the OAT mount using the USB LX200 protocol.<br/>Use to build non own application, like oatcontrol_xplatform|
+|**basic_dslr_capture**|a app to control a DSLR with USB.<br/>It uses the official EDSDK for Canon camera and the generic libgphoto2 for other makes|
+|**astroberry_wifi**|support of the wifi USB dongle for astroberry.<br/>Use it to access internet while using the onboard wifi to connect to the astroberry.<br/>Avoid using a portable router|
+|oatcontrol_py|An unmaintained pure Python version of _oatcontrol_xplatform_ <br/>(pySerial, Textual, tkinter)|
 
 ## OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
 
