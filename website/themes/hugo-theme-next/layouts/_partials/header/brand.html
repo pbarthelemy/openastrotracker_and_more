@@ -10,7 +10,7 @@
 
   <div class="site-meta">
     {{ if and .Site.Params.customLogo (eq .Site.Params.scheme "Muse") }}
-      <img class="custom-logo-image" src="{{ .Site.Params.customLogo }}" alt="{{ $title }}">
+      <img class="custom-logo-image" src="{{ .Site.Params.customLogo | relURL }}" alt="{{ $title }}">
     {{ end }}
 
     <a href="{{ "/" | relLangURL }}" class="brand" rel="start">
@@ -22,7 +22,7 @@
       <p class="site-subtitle" itemprop="description">{{ .Site.Params.subtitle }}</p>
     {{ end }}
     {{ if and .Site.Params.customLogo (or (eq .Site.Params.scheme "Gemini") (eq .Site.Params.scheme "Pisces"))}}
-      <img class="custom-logo-image" src="{{ .Site.Params.customLogo }}" alt="{{ $title }}">
+      <img class="custom-logo-image" src="{{ .Site.Params.customLogo | relURL }}" alt="{{ $title }}">
     {{ end }}
   </div>
 

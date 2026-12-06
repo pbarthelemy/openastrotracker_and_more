@@ -76,7 +76,7 @@
 
 
 
-<link rel="stylesheet" href="/css/main.css?=1796541025">
+<link rel="stylesheet" href="/css/main.css?=1796593885">
 
 
 <style type="text/css">
@@ -233,11 +233,9 @@
       <div class="post-toc-wrap sidebar-panel">
         <div class="post-toc animated"><nav id="TableOfContents">
   <ul>
-    <li><a href="#openastrotracker-stuff">OpenAstroTracker stuff</a></li>
-    <li><a href="#oatcontrol-a-simple-openastro">OATcontrol: a simple OpenAstro</a></li>
-    <li><a href="#mount-control">Mount control</a>
+    <li><a href="#openastrophoto-stuff">OpenAstrophoto stuff</a></li>
+    <li><a href="#oatcontrol-a-simple-openastrotech-mounts-control-app-almost-a-non-windows-oatcontrol">OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)</a>
       <ul>
-        <li><a href="#oatcontrol_xplatform">oatcontrol_xplatform</a></li>
         <li><a href="#coat_lib">coat_lib</a></li>
         <li><a href="#oatcontrol_py">oatcontrol_py</a></li>
       </ul>
@@ -357,17 +355,37 @@
 <div class="post-block">
   <article class="post-content">
     <div class="post-body" itemprop="articleBody">
-      <h2 id="openastrotracker-stuff">OpenAstroTracker stuff
-<a class="header-anchor" href="#openastrotracker-stuff"></a>
-</h2><p>Open-source tools for the 
-<a href="https://openastrotech.com/" title="OpenAstroTracker" >
-    OpenAstroTracker
-    
-</a> (OAT)
-mount and for small astrophotography setups. They run on Linux, macOS and
-Android, and most of them also run on Windows.</p>
-<h2 id="oatcontrol-a-simple-openastro">OATcontrol: a simple OpenAstro
-<a class="header-anchor" href="#oatcontrol-a-simple-openastro"></a>
+      <h2 id="openastrophoto-stuff">OpenAstrophoto stuff
+<a class="header-anchor" href="#openastrophoto-stuff"></a>
+</h2><p>This is the home page for a set of various utilities I wrote to support my begiinings in astrophotography.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>oatcontrol_xplatform</strong></td>
+					<td>an OATcontrol-like app for macOS, Linux and Android</td>
+			</tr>
+			<tr>
+					<td><strong>libcoat</strong></td>
+					<td>a generic SDK to control the the OAT mount usib the USB LX200 protocol. Use to build non own application, like oatcontrol_xplatform</td>
+			</tr>
+			<tr>
+					<td><strong>basic_dslr_capture</strong></td>
+					<td>a app to control a DSLR with USB, using the official EDSDK for Canon camera and the generi libgphot2 for other makes</td>
+			</tr>
+			<tr>
+					<td><strong>astroberry_wifi</strong></td>
+					<td>support of the wifi USB dongle for astroberry : use it to access internet while using the onboard wifi to connect to the astroberry; avoid using a portable router</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="oatcontrol-a-simple-openastrotech-mounts-control-app-almost-a-non-windows-oatcontrol">OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
+<a class="header-anchor" href="#oatcontrol-a-simple-openastrotech-mounts-control-app-almost-a-non-windows-oatcontrol"></a>
 </h2><table>
 	<thead>
 			<tr>
@@ -381,26 +399,30 @@ Android, and most of them also run on Windows.</p>
 			<tr>
 					<td>macOS (Apple silicon)</td>
 					<td>0.0.6</td>
-					<td></td>
-					<td></td>
+					<td>
+<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-macos-arm64.dmg" title=".dmg" >
+    .dmg
+    
+</a></td>
+					<td>tested Appe Silicon only</td>
 			</tr>
 			<tr>
 					<td>Linux</td>
 					<td>0.0.6</td>
 					<td>
-<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage" title="AppImage 0.0.6" >
-    AppImage 0.0.6
+<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage" title="AppImage" >
+    AppImage
     
 </a>,
-<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb" title=".deb 0.0.6" >
-    .deb 0.0.6
+<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb" title=".deb" >
+    .deb
     
 </a>,
-<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm" title=".rpm 0.0.6" >
-    .rpm 0.0.6
+<a href="https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm" title=".rpm" >
+    .rpm
     
 </a></td>
-					<td>tested on Linux Mint 22.3 - Cinnamon 64-bit</td>
+					<td>tested on Linux Mint 22.3</td>
 			</tr>
 			<tr>
 					<td>Android</td>
@@ -428,7 +450,50 @@ Android, and most of them also run on Windows.</p>
 			</tr>
 	</tbody>
 </table>
-<table>
+<ul>
+<li>It can be seen as a cross-platfrom equivalent of the 
+<a href="https://github.com/OpenAstroTech/OpenAstroTracker-Desktop" title="OATControl" >
+    OATControl
+    
+</a> from OpenAstroTech</li>
+<li>It is not a like for like, drop-in replacement of OATcontrol</li>
+<li>It works on macOS, Linux and Android (and Windows too)</li>
+<li>It is aimed at beginners, it is meant to another full-fledged kStars/Ekos</li>
+<li>What is missing compared to OATcontrol:
+<ul>
+<li>astroguiding</li>
+<li>support for all accesories (I do no have autoPA, autoHome, etc. to test)</li>
+<li>years of tests and fine-tuning</li>
+</ul>
+</li>
+<li>What is added compared to OATcontrol:
+<ul>
+<li>a step-by-step wizard to help beginners</li>
+<li>aided manual PA (&ldquo;turn the rear screw 1.5 turn clockwise&rdquo;, &ldquo;pivot the mount 5mm East&rdquo;)</li>
+<li>plate solving (when using the OAG)</li>
+<li>It is very early in development: there are still probably plenty of stupid bugs (most noticably, I can not test the packages on &ldquo;clean&rdquo; machines)</li>
+</ul>
+</li>
+</ul>
+<p>These are independent side projects, not official OpenAstroTech software.
+All the source code is on Framagit, in the
+
+<a href="https://framagit.org/openastrotracker_stuff" title="openastrotracker_stuff" >
+    openastrotracker_stuff
+    
+</a> group.</p>
+<p>
+<a href="https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform" title="" >
+    <img src="/imgs/img-lazy-loading.gif" data-src="https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/raw/main/user_docs/img/mainscreen.png" alt="The desktop app, Dark theme"  />
+    
+</a></p>
+<h3 id="coat_lib">
+<a href="https://framagit.org/openastrotracker_stuff/coat_lib" title="coat_lib" >
+    coat_lib
+    
+</a>
+<a class="header-anchor" href="#coat_lib"></a>
+</h3><table>
 	<thead>
 			<tr>
 					<th>platform</th>
@@ -466,43 +531,7 @@ Android, and most of them also run on Windows.</p>
 			</tr>
 	</tbody>
 </table>
-<p>These are independent side projects, not official OpenAstroTech software.
-All the source code is on Framagit, in the
-
-<a href="https://framagit.org/openastrotracker_stuff" title="openastrotracker_stuff" >
-    openastrotracker_stuff
-    
-</a> group.</p>
-<p>
-<a href="https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform" title="" >
-    <img src="/imgs/img-lazy-loading.gif" data-src="https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/raw/main/user_docs/img/mainscreen.png" alt="The desktop app, Dark theme"  />
-    
-</a></p>
-<h2 id="mount-control">Mount control
-<a class="header-anchor" href="#mount-control"></a>
-</h2><h3 id="oatcontrol_xplatform">
-<a href="https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform" title="oatcontrol_xplatform" >
-    oatcontrol_xplatform
-    
-</a>
-<a class="header-anchor" href="#oatcontrol_xplatform"></a>
-</h3><p>Desktop (PySide6) and Android apps for testing an OAT mount and running
-simple astrophotography sessions. They are a cross-platform cousin of the
-official 
-<a href="https://github.com/OpenAstroTech/OpenAstroTracker-Desktop" title="OATControl" >
-    OATControl
-    
-</a>,
-not a replacement for it or for KStars/Ekos. They also connect to the
-OpenAstroGuider, help with polar alignment (plate solving and a drift check),
-and show the sky. Start here if you want an app to use.</p>
-<h3 id="coat_lib">
-<a href="https://framagit.org/openastrotracker_stuff/coat_lib" title="coat_lib" >
-    coat_lib
-    
-</a>
-<a class="header-anchor" href="#coat_lib"></a>
-</h3><p>The libraries behind those apps, under the LGPL so you can build your own
+<p>The libraries behind those apps, under the LGPL so you can build your own
 front-end:</p>
 <ul>
 <li><strong>coat_core</strong>: a small, portable C11 library that drives an OAT over its
@@ -728,7 +757,7 @@ with AI assistance; each project says so where it applies.</p>
 
 
 
-<script type="text/javascript" src="/js/main.js?=1796541025" defer></script>
+<script type="text/javascript" src="/js/main.js?=1796593885" defer></script>
 
 
 </body>

@@ -2,26 +2,40 @@
 title: Home
 ---
 
-## OpenAstroTracker stuff
+## OpenAstrophoto stuff
 
-Open-source tools for the [OpenAstroTracker](https://openastrotech.com/) (OAT)
-mount and for small astrophotography setups. They run on Linux, macOS and
-Android, and most of them also run on Windows.
+This is the home page for a set of various utilities I wrote to support my begiinings in astrophotography.
 
-## OATcontrol: a simple OpenAstro
+|||
+|---|---|
+|**oatcontrol_xplatform**|an OATcontrol-like app for macOS, Linux and Android|
+|**libcoat**|a generic SDK to control the the OAT mount usib the USB LX200 protocol. Use to build non own application, like oatcontrol_xplatform|
+|**basic_dslr_capture**|a app to control a DSLR with USB, using the official EDSDK for Canon camera and the generi libgphoto2 for other makes|
+|**astroberry_wifi**|support of the wifi USB dongle for astroberry : use it to access internet while using the onboard wifi to connect to the astroberry; avoid using a portable router|
+|oatcontrol_py|An unmaintained pure Python version of _oatcontrol_xplatform_ (pySerial, Textual, tkinter)|
+
+## OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
 
 |oatcontrol_xplatform|version|files|comments|
 |---|---|---|---|
-|macOS (Apple silicon)|0.0.6|||
-|Linux |0.0.6|[AppImage 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage),[.deb 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb),[.rpm 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm)|tested on Linux Mint 22.3 - Cinnamon 64-bit |
+|macOS (Apple silicon)|0.0.6|[.dmg](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-macos-arm64.dmg)|tested Appe Silicon only|
+|Linux |0.0.6|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm)|tested on Linux Mint 22.3|
 |Android|0.0.6|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/oatcontrol-0.0.6-release.apk)||
-|Windows|0.0.6|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-portable.zip)|
+|Windows|0.0.6|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-portable.zip)||
 
-|platform|version|comments|
-|---|---|---|
-|Windows|0.0.6|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-windows-x64.zip)|
-|Linux|0.0.6|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-linux-x86_64.tar.gz)|
-|Android|0.0.6|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-board-0.0.6-release.aar)|
+- It can be seen as a cross-platfrom equivalent of the [OATControl](https://github.com/OpenAstroTech/OpenAstroTracker-Desktop) from OpenAstroTech
+- It is not a like for like, drop-in replacement of OATcontrol
+- It works on macOS, Linux and Android (and Windows too)
+- It is aimed at beginners, it is meant to another full-fledged kStars/Ekos
+- What is missing compared to OATcontrol:
+  - astroguiding
+  - support for all accesories (I do no have autoPA, autoHome, etc. to test)
+  - years of tests and fine-tuning
+- What is added compared to OATcontrol:
+  - a step-by-step wizard to help beginners
+  - aided manual PA ("turn the rear screw 1.5 turn clockwise", "pivot the mount 5mm East")  
+  - plate solving (when using the OAG)
+  - It is very early in development: there are still probably plenty of stupid bugs (most noticably, I can not test the packages on "clean" machines)
 
 These are independent side projects, not official OpenAstroTech software.
 All the source code is on Framagit, in the
@@ -29,18 +43,13 @@ All the source code is on Framagit, in the
 
 [![The desktop app, Dark theme](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/raw/main/user_docs/img/mainscreen.png)](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
-## Mount control
-
-### [oatcontrol_xplatform](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
-
-Desktop (PySide6) and Android apps for testing an OAT mount and running
-simple astrophotography sessions. They are a cross-platform cousin of the
-official [OATControl](https://github.com/OpenAstroTech/OpenAstroTracker-Desktop),
-not a replacement for it or for KStars/Ekos. They also connect to the
-OpenAstroGuider, help with polar alignment (plate solving and a drift check),
-and show the sky. Start here if you want an app to use.
-
 ### [coat_lib](https://framagit.org/openastrotracker_stuff/coat_lib)
+
+|platform|version|comments|
+|---|---|---|
+|Windows|0.0.6|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-windows-x64.zip)|
+|Linux|0.0.6|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-linux-x86_64.tar.gz)|
+|Android|0.0.6|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-board-0.0.6-release.aar)|
 
 The libraries behind those apps, under the LGPL so you can build your own
 front-end:

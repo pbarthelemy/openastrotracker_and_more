@@ -15,7 +15,7 @@ author = 'pbarthelemy'
 description = ''
 keywords = ''
 mobileLayoutEconomy = true
-customLogo = '/imgs/coat-ui-desktop.png'
+customLogo = 'imgs/coat-ui-desktop.png'
 
 [params.bodyScrollbar]
 overlay = false
@@ -83,7 +83,7 @@ sidebar = false
 [params.avatar]
 rounded = true
 rotated = false
-url = '/imgs/avatar.png'
+url = 'imgs/avatar.png'
 
 [params.siteState]
 basic = true
