@@ -1,0 +1,18 @@
+{{ define "main_inner_class" }}index posts-expand{{ end }}
+
+{{ define "main" }}
+<div class="post-block">
+  <article class="post-content">
+    <div class="post-body" itemprop="articleBody">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+
+{{ $paginator := .Paginate (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) }}
+{{ range $paginator.Pages }}
+  {{ partial "post.html" (dict "ctx" . "IsHome" true) }}
+{{ end }}
+
+{{ partial "pagination.html" . }}
+{{ end }}

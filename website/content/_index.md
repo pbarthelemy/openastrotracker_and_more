@@ -2,18 +2,26 @@
 title: Home
 ---
 
-# OpenAstroTracker stuff
+## OpenAstroTracker stuff
 
 Open-source tools for the [OpenAstroTracker](https://openastrotech.com/) (OAT)
 mount and for small astrophotography setups. They run on Linux, macOS and
 Android, and most of them also run on Windows.
 
-|oatcontrol_xplatform|a Linux, MacOS, Android and Windows simple AOT control app|
-|---|---|
-|MacOS (Apple silicon)|||
-|Linux |||
-|Android||
-|oat_lib|
+## OATcontrol: a simple OpenAstro
+
+|oatcontrol_xplatform|version|files|comments|
+|---|---|---|---|
+|macOS (Apple silicon)|0.0.6|||
+|Linux |0.0.6|[AppImage 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage),[.deb 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb),[.rpm 0.0.6](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm)|tested on Linux Mint 22.3 - Cinnamon 64-bit |
+|Android|0.0.6|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/oatcontrol-0.0.6-release.apk)||
+|Windows|0.0.6|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-portable.zip)|
+
+|platform|version|comments|
+|---|---|---|
+|Windows|0.0.6|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-windows-x64.zip)|
+|Linux|0.0.6|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-core-sdk-0.0.6-linux-x86_64.tar.gz)|
+|Android|0.0.6|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-board-0.0.6-release.aar)|
 
 These are independent side projects, not official OpenAstroTech software.
 All the source code is on Framagit, in the
