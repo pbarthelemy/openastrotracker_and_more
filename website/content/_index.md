@@ -14,7 +14,13 @@ This is the home page for a set of various utilities I wrote to support my begin
 |**astroberry_wifi**|support of the wifi USB dongle for astroberry.<br/>Use it to access internet while using the onboard wifi to connect to the astroberry.<br/>Avoid using a portable router|
 |oatcontrol_py|An unmaintained pure Python version of _oatcontrol_xplatform_ <br/>(pySerial, Textual, tkinter)|
 
+These are independent side projects, not official OpenAstroTech software.
+All the source code is on Framagit, in the
+[openastrotracker_stuff](https://framagit.org/openastrotracker_stuff) group.
+
 ## OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
+
+caveat emptor : This a preview version, a work-in-progress... no garantee it works ...
 
 |oatcontrol_xplatform|version|files|comments|
 |---|---|---|---|
@@ -22,6 +28,8 @@ This is the home page for a set of various utilities I wrote to support my begin
 |Linux |0.0.6|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop_0.0.6_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/coat-ui-desktop-0.0.6-1.x86_64.rpm)|tested on Linux Mint 22.3|
 |Android|0.0.6|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/oatcontrol-0.0.6-release.apk)||
 |Windows|0.0.6|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-portable.zip)||
+
+source code (gitlab repo): [oatcontrol_xplatform on framagit.org](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
 - It can be seen as a cross-platfrom equivalent of the [OATControl](https://github.com/OpenAstroTech/OpenAstroTracker-Desktop) from OpenAstroTech
 - It is not a like for like, drop-in replacement of OATcontrol
@@ -36,10 +44,6 @@ This is the home page for a set of various utilities I wrote to support my begin
   - aided manual PA ("turn the rear screw 1.5 turn clockwise", "pivot the mount 5mm East")  
   - plate solving (when using the OAG)
   - It is very early in development: there are still probably plenty of stupid bugs (most noticably, I can not test the packages on "clean" machines)
-
-These are independent side projects, not official OpenAstroTech software.
-All the source code is on Framagit, in the
-[openastrotracker_stuff](https://framagit.org/openastrotracker_stuff) group.
 
 [![The desktop app, Dark theme](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/raw/main/user_docs/img/mainscreen.png)](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
