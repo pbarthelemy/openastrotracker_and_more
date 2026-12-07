@@ -18,7 +18,7 @@ These are independent side projects, not official OpenAstroTech software.
 All the source code is on Framagit, in the
 [openastrotracker_stuff](https://framagit.org/openastrotracker_stuff) group.
 
-## OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
+## 🔭 OATcontrol: a simple OpenAstroTech mounts control app (almost a non-Windows OATcontrol)
 
 caveat emptor : This a preview version, a work-in-progress... no garantee it works ...
 
@@ -47,7 +47,7 @@ source code (gitlab repo): [oatcontrol_xplatform on framagit.org](https://framag
 
 [![The desktop app, Dark theme](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/raw/main/user_docs/img/mainscreen.png)](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
-### [coat_lib](https://framagit.org/openastrotracker_stuff/coat_lib)
+### 📟 [coat_lib](https://framagit.org/openastrotracker_stuff/coat_lib)
 
 |platform|version|comments|
 |---|---|---|
@@ -83,7 +83,7 @@ An INDI driver for the OpenAstroGuider (OAG) guide camera, so it appears as
 V4L2 driver by hand. It supports exposures longer than the 500 ms UVC limit
 and the standard gain property. Status: proof of concept, Linux only.
 
-### [basic_dslr_capture](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
+### 📷 [basic_dslr_capture](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
 
 A simple remote for a DSLR or mirrorless camera over USB (libgphoto2 or
 Canon EDSDK): live preview, ISO, shutter, aperture and focus, capture, and
