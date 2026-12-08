@@ -17,6 +17,9 @@ keywords = ''
 mobileLayoutEconomy = true
 customLogo = 'imgs/coat-ui-desktop.png'
 
+[params.customFilePath]
+footer = 'custom_footer.html'
+
 [params.bodyScrollbar]
 overlay = false
 stable = true
