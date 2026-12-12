@@ -30,6 +30,11 @@ caveat emptor : This a preview version, a work-in-progress... no garantee it wor
 |Android|0.0.6|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/oatcontrol-0.0.6-release.apk)||
 |Windows|0.0.6|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.6/OpenAstroTracker-0.0.6-windows-x64-portable.zip)||
 
+User guides:
+
+- [Setting up your OpenAstroTracker with the desktop app](docs/setup-mount-desktop/): from carrying the mount outside to your first exposures
+- [The setup wizard (desktop app)](docs/setup-wizard-desktop/): each wizard step, with screenshots
+
 source code (gitlab repo): [oatcontrol_xplatform on framagit.org](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
 - It can be seen as a cross-platfrom equivalent of the [OATControl](https://github.com/OpenAstroTech/OpenAstroTracker-Desktop) from OpenAstroTech

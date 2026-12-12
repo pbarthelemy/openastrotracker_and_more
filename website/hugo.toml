@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://pbarthelemy.github.io/openastrotracker_and_more/'
 locale = 'en-us'
 title = 'OpenAstroTech & Astophoto stuff'
 theme = 'hugo-theme-next'
