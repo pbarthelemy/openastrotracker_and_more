@@ -1,0 +1,3 @@
+# Hugo local builds: the site is built by GitHub Actions on push (.github/workflows/hugo.yml)
+public/
+.hugo_build.lock
