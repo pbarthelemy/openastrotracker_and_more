@@ -2,6 +2,10 @@
 title: "The setup wizard (desktop app)"
 weight: 2
 date: 2026-12-11
+cardTag: "Desktop app"
+cardTitle: "Setup wizard"
+description: "Each wizard step, with screenshots"
+thumbnail: "img/wizard/02_rough_north.png"
 ---
 
 The setup wizard walks you through setting up your OpenAstroTracker one step at

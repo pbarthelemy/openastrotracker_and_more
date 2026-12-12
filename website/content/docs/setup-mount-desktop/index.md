@@ -2,6 +2,10 @@
 title: "Setting up your OpenAstroTracker with the desktop app"
 weight: 1
 date: 2026-12-11
+cardTag: "Desktop app"
+cardTitle: "Mount setup"
+description: "From carrying the mount outside to your first exposures"
+thumbnail: "img/mainscreen.png"
 ---
 
 This guide takes you from carrying the mount outside to taking your first

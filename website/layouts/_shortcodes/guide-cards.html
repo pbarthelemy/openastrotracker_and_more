@@ -1,0 +1,51 @@
+{{- /*
+  Grid of clickable cards, one per page of a section (default: docs),
+  ordered by weight.
+
+  Usage:
+    {{< guide-cards >}}
+    {{< guide-cards section="docs" thumb="480x300" min="200px" >}}
+
+  Each page sets in its front matter (all optional):
+    cardTitle:   short title on the card (default: the page title)
+    cardTag:     small label above the title, e.g. "Android phone"
+    description: one line under the title
+    thumbnail:   path of an image in the page bundle, e.g. img/main.png
+*/ -}}
+{{- $section := .Get "section" | default "docs" -}}
+{{- $thumb := .Get "thumb" | default "480x300" -}}
+{{- $min := .Get "min" | default "200px" -}}
+{{- $pages := (where site.RegularPages "Section" $section).ByWeight -}}
+
+{{- if not $pages -}}
+  {{- warnf "guide-cards shortcode: no pages in section %q (%s)" $section .Page.File.Path -}}
+{{- else -}}
+
+{{- /* No once-per-page guard: .Page.Store survives `hugo server` rebuilds,
+       which then dropped the link. A repeated link is harmless. */ -}}
+{{- $css := resources.Get "css/guide-cards.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+
+<div class="guide-cards" style="--guide-cards-min: {{ $min | safeCSS }}">
+  {{- range $pages }}
+  <a class="guide-card" href="{{ .RelPermalink }}">
+    <div class="guide-card-thumb">
+      {{- $p := . }}
+      {{- with .Params.thumbnail }}
+        {{- with $p.Resources.Get . }}
+          {{- $img := .Fit (printf "%s q85" $thumb) }}
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async">
+        {{- else }}
+          {{- warnf "guide-cards shortcode: thumbnail %q not found in %s" . $p.File.Path }}
+        {{- end }}
+      {{- end }}
+    </div>
+    <div class="guide-card-text">
+      {{- with .Params.cardTag }}<span class="guide-card-tag">{{ . }}</span>{{ end }}
+      <span class="guide-card-title">{{ .Params.cardTitle | default .Title }}</span>
+      {{- with .Description }}<span class="guide-card-desc">{{ . }}</span>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+</div>
+{{- end -}}

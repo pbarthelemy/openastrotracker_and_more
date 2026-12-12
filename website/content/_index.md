@@ -32,8 +32,7 @@ caveat emptor : This a preview version, a work-in-progress... no garantee it wor
 
 User guides:
 
-- [Setting up your OpenAstroTracker with the desktop app](docs/setup-mount-desktop/): from carrying the mount outside to your first exposures
-- [The setup wizard (desktop app)](docs/setup-wizard-desktop/): each wizard step, with screenshots
+{{< guide-cards >}}
 
 source code (gitlab repo): [oatcontrol_xplatform on framagit.org](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform)
 
