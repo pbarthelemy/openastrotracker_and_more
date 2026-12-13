@@ -404,7 +404,9 @@ index files and a clear sky. Without them, tap **Skip (no camera)**.
 6. Make the corrections shown: nut **A** (the rear one) by the turns shown,
    **CW** or **CCW**, for the altitude; the front feet **B** and **C** by the
    mm shown, **E** or **W**, for the azimuth.
-7. Tap **Back to start position**, then run again until the error is small.
+7. Run again until the error is small. With **Go back to the start
+   position after the run** ticked (the default), the mount goes back by
+   itself when a run ends; otherwise tap **Back to start position** first.
 8. Tap **Aligned ▶**, then **Next ›**.
 
 ![Step 9: the 3-point run, ready to start](img/wizard-phone/10b_polar_run.png){width=270}
@@ -423,6 +425,13 @@ cancels the run and every motion; so does leaving the step.
   this at home, before the night.
 - *Start 3-point run stays greyed out:* the line under **3-point run** says
   what is missing (camera, index files, Home).
+- *Start asks "Start the 3-point run here?":* the mount is still where the
+  last run ended, and starting there would turn RA another 60°. **Go back to
+  the start position and start** is usually what you want; **Start here**
+  runs from where the mount is; **Cancel** does nothing.
+- *One of the three points never solves* (a tree, a cloud, a roof in that
+  part of the sky): tap **Start position +5° RA**, once or more, and run
+  again. Each tap moves the start, and the mount, 5° further along RA.
 - *A picture can't be solved:* check that the preview shows stars (no clouds,
   lens cap off, focus), try a longer **Exposure**, and run again. A solve that
   finds nothing is retried by itself. If the message says the search stopped

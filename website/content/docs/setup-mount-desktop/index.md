@@ -79,7 +79,10 @@ a jog pad.
 8. **Polar align** (optional if you have no guide camera or DSLR): connect the
    camera, **Point DEC 30° away from the pole**, then
    **Start 3-point run**, adjust, and run again until the error is small.
-   **Back to 3-point run start position** brings the mount back between runs.
+   The mount goes back to the start after each run (**Go back to the start
+   position after the run**, checked by default; otherwise **Back to 3-point
+   run start position**). If a point won't solve, **Start position +5° RA**
+   moves the start along RA.
 9. **Refine the calibration (plate solving)** (optional, needs the camera
    and a clear sky): the steps per degree measured on the sky, much more
    precisely than with the marks in step 6. The board sets its tracking

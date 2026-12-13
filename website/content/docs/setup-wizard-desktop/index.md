@@ -346,8 +346,10 @@ the index files and a clear sky. Without them, press **Skip (no camera)**.
    in RA without catching a cable.
 5. Press **Start 3-point run**.
 6. Make the corrections shown with the mount's azimuth and altitude knobs.
-7. Press **Back to 3-point run start position**, then run again until the
-   error is small.
+7. Run again until the error is small. With **Go back to the start position
+   after the run** checked (the default), the mount goes back on its own at
+   the end of each run. Otherwise press **Back to 3-point run start
+   position** first.
 8. Press **Aligned ▶**.
 
 **What happens:** the mount takes a picture, turns in RA, takes another, and
@@ -364,6 +366,15 @@ stops the run. **■ STOP** stops it and every motion.
   try a longer **Exposure**, and run again.
 - *The Start button stays greyed out:* the line under the title says what is
   missing (camera, index files, Home).
+- *"The mount is still where the last 3-point run ended":* you pressed
+  **Start 3-point run** with the mount still at point 3. Starting there would
+  turn RA another 60°. **Go back to the start position and start** (the
+  default) goes back first; **Start here** runs from where the mount is;
+  **Cancel** does nothing.
+- *One of the three points never solves* (a tree, a cloud, too few stars
+  there): press **Start position +5° RA**. The mount moves 5° along RA from
+  the start, the way the run turns, and the next run starts there. Press it
+  again for 5° more.
 
 ## Step 10: Refine the calibration (optional)
 
