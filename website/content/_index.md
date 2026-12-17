@@ -28,11 +28,11 @@ This is a Linux, MacOS and Android front-end for OpenAstroTech monts, focused (b
 |---|---|---|---|
 |README.md||[README.md](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/blob/main/README.md?ref_type=heads)|
 |macOS (Apple silicon)|0.0.7|[.dmg](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/OpenAstroTracker-0.0.7-macos-arm64.dmg)|tested Appe Silicon only|
-|Linux |0.0.7|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/OpenAstroTracker-0.0.7-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/coat-ui-desktop_0.0.7_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/coat-ui-desktop-0.0.7-1.x86_64.rpm)|tested on Linux Mint 22.3|
-|Android|0.0.7|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/oatcontrol-0.0.7-release.apk)||
-|Windows|0.0.7|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/OpenAstroTracker-0.0.7-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/OpenAstroTracker-0.0.7-windows-x64-portable.zip)||
+|Linux |0.0.8|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-ui-desktop_0.0.8_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-ui-desktop-0.0.8-1.x86_64.rpm)|tested on Linux Mint 22.3|
+|Android|0.0.8|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/oatcontrol-0.0.8-release.apk)||
+|Windows|0.0.8|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-windows-x64-portable.zip)||
 
-User guides:
+User guides (version 0.0.7):
 
 {{< guide-cards >}}
 
@@ -66,9 +66,9 @@ This generic library is an option for you. it is written in C, so it will be eas
 |platform|version|comments|
 |---|---|---|
 |README.md||[README.md](https://framagit.org/openastrotracker_stuff/coat_lib/-/blob/main/README.md?ref_type=heads)|
-|Windows|0.0.7|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/coat-core-sdk-0.0.7-windows-x64.zip)|
-|Linux|0.0.7|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/coat-core-sdk-0.0.7-linux-x86_64.tar.gz)|
-|Android|0.0.7|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.7/coat-board-0.0.7-release.aar)|
+|Windows|0.0.8|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-core-sdk-0.0.8-windows-x64.zip)|
+|Linux|0.0.8|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-core-sdk-0.0.8-linux-x86_64.tar.gz)|
+|Android|0.0.8|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-board-0.0.8-release.aar)|
 
 The libraries behind those apps, under the LGPL so you can build your own
 front-end:
@@ -80,7 +80,7 @@ front-end:
 - **coat_utils**: OpenAstroGuider capture, polar alignment and plate solving,
   and Sun/Moon ephemeris.
 
-### [oatcontrol_py](https://framagit.org/openastrotracker_stuff/oatcontrol_py)
+### 🐍 [oatcontrol_py](https://framagit.org/openastrotracker_stuff/oatcontrol_py)
 
 The original, unmaintained, pure-Python UI (Textual, tkinter) for the OAT over USB serial.
 It still works, needs only `pyserial` and `textual`, and has a simulated
@@ -88,7 +88,7 @@ mount (`oatctl --mock`). New features go to oatcontrol_xplatform first.
 
 ## Cameras
 
-### [indi-openastroguider](https://framagit.org/openastrotracker_stuff/indi-openastroguider)
+### 🎯 [indi-openastroguider](https://framagit.org/openastrotracker_stuff/indi-openastroguider)
 
 An INDI driver for the OpenAstroGuider (OAG) guide camera, so it appears as
 `OpenAstroGuider` in KStars/Ekos and PHD2 without setting up the generic
@@ -105,7 +105,7 @@ Android app drives it over Bluetooth.
 
 ## Raspberry Pi
 
-### [astroberry_wifi](https://framagit.org/openastrotracker_stuff/astroberry_wifi)
+### 📶 [astroberry_wifi](https://framagit.org/openastrotracker_stuff/astroberry_wifi)
 
 A terminal tool for Astroberry on a Raspberry Pi 4 or 5. It adds internet
 access through a USB WiFi dongle while the Pi's own access point keeps
