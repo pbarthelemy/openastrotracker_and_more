@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.171.1
+      DART_SASS_VERSION: 2.2.0
       HUGO_ENVIRONMENT: production
       TZ: Europe/Paris
     steps:
@@ -36,7 +37,12 @@ jobs:
           hugo version
 
       - name: Install Dart Sass
-        run: sudo snap install dart-sass
+        run: |
+          wget -O ${{ runner.temp }}/dart-sass.tar.gz \
+            https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz
+          tar -xzf ${{ runner.temp }}/dart-sass.tar.gz -C ${{ runner.temp }}
+          echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
+          ${{ runner.temp }}/dart-sass/sass --version
 
       - name: Checkout
         uses: actions/checkout@v4
