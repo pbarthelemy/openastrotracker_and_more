@@ -39,8 +39,11 @@ examples.
 - Your main camera, and whatever you normally use to control it
 - Optionally, an OpenAstroGuider (OAG) camera, for plate-solved polar
   alignment; a second OTG port or a powered hub if you use both at once
+- Or, instead of the OAG camera, a Canon EOS DSLR on a USB-C OTG cable
+  (see [With a Canon DSLR](#with-a-canon-dslr))
 
-**What the app does not do:** it does not control your main camera, and it does
+**What the app does not do:** it does not take your pictures of the night (a
+Canon DSLR is only used for polar alignment and the tracking test), and it does
 not autoguide.
 
 ## How the app works
@@ -77,29 +80,16 @@ and **Board** are in the rail on the left.
 
 ## The setup wizard
 
-**Setup** in the top bar opens a wizard that walks you through the first
-night's setup, one screen at a time, in 12 steps: point the mount north,
-level it, connect, check the motor directions, time and location, Set Home,
-calibrate the steppers, the DEC limits, polar alignment with the OAG camera,
-refining the calibration by plate solving, and a sync on a first star with
-tracking on. It covers steps 1 to 6 and 8 below, and the optional checks at
-the end.
-
-The wizard offers itself at startup; **Board → App settings** turns that
-offer off, and has an **Open the setup wizard** button too. On a phone, tap
-"Step n of 12" for the list of steps; on a tablet the list stays on the left.
-✕ closes the wizard and keeps your place. **Guide**, in its top bar, opens
-this guide.
-
-Step by step, with screenshots:
-[the wizard on a phone](../setup-wizard-android-phone/),
-[the wizard on a tablet](../setup-wizard-android-tablet/).
-
-> Some of its steps are *Not yet tried on a real mount*.
-
-On the phone, step 1 turns the phone into a compass (with the magnetic
-declination already corrected) and a level: lay it on the mount's rail.
-Steps that move the mount have a **STOP** in their header.
+This page sets the mount up from the app's own screens (**Control**,
+**Guider**, **Board**), using its features yourself, in the order that works
+best. The app also has a **setup wizard** that takes you through the same
+setup one step at a time, until the mount is tracking and ready for your
+first pictures. **Setup** in the top bar opens it, and it offers itself at
+startup (**Board → App settings** turns that offer off). To use the wizard,
+follow its guide instead:
+[the wizard on a phone](../setup-wizard-android-phone/) or
+[the wizard on a tablet](../setup-wizard-android-tablet/). Come back here for
+the rest of the night.
 
 ## Before your first night
 
@@ -142,10 +132,11 @@ setting) changes that; leave it at **No**, the default.
 1. Put the mount down with its single rear foot toward the south and its two
    front feet toward the north (the other way round in the southern
    hemisphere).
-2. Line it up with true north. The wizard's compass corrects for the
-   magnetic declination; keep the phone away from tripods and other metal.
-3. With the rear M14 screw, set the tilt to about your latitude. The
-   wizard's level shows it.
+2. Line it up with true north. On a phone, the setup wizard's **Point the
+   mount north** step turns it into a compass that corrects for the magnetic declination: lay
+   it on the mount's rail, away from tripods and other metal.
+3. With the rear M14 screw, set the tilt to about your latitude. The same
+   wizard step shows it, as a level.
 
 ### Step 2: Level the mount
 
@@ -222,7 +213,7 @@ bar turns amber.
 
 ![The Target tab: the target in the hatched, out-of-reach sky](img/android-target.png){width=270}
 
-### Step 6: Polar align precisely (needs an OAG camera)
+### Step 6: Polar align precisely (needs an OAG camera or a Canon DSLR)
 
 The app takes three pictures with the RA axis turned between them, and works
 out where the mount's axis really points. The setup wizard's **Polar align ·
@@ -238,17 +229,47 @@ out where the mount's axis really points. The setup wizard's **Polar align ·
    are drawn over the preview.
 4. Press **Start 3-point run**, and wait. **Abort** or **STOP** cancels it.
    **RA step** (30° to start with) sets how far RA turns between pictures.
-5. Make the corrections the result gives: nut **A** (the rear one) by the
-   turns shown, **CW** or **CCW**, for the altitude; the front feet **B** and
-   **C** by the mm shown, **E** or **W**, for the azimuth.
-6. Press **Back to start position**, then run again until the error is
-   small.
+5. The mount stays at point 3, and the **Live adjustment** card shows the
+   error, updated every few seconds. Make the corrections while watching it:
+   nut **A** (the rear one), **CW** or **CCW**, for the altitude; the front
+   feet **B** and **C**, **E** or **W**, for the azimuth. Don't move RA or
+   DEC meanwhile. The phone beeps once when the total is within the target
+   (set in **Board → Polar alignment**). One reading can be off, so wait for
+   2 or 3 in a row within the target.
+6. Tap **Check with a run** to confirm: it runs back from where the mount
+   is, turning RA the other way. **Done adjusting** ends the live numbers
+   without a run.
 
-![Guider → Polar align: the 3-point run, the plate solve and the step calibration](img/android-polar-align-run.png){width=270}
+![Guider → Polar align with the camera connected: the preview and the 3-point run](img/android-polar-align-run.png){width=270}
 
 The directions were confirmed on a real mount in the northern hemisphere
 (with the desktop app, which uses the same maths). In the southern
 hemisphere, make a small move first and check that the error gets smaller.
+
+#### With a Canon DSLR
+
+> *Tried on the emulator with the simulated DSLR only; not yet with a real
+> camera on a phone.*
+
+A Canon EOS can take the OAG camera's place, through the phone's USB port
+(no Canon software needed). Every frame the run needs is a picture.
+
+1. Set the mode dial to **M** and the lens to manual focus, and focus on a
+   star first. Close any other app that opens the camera (a gallery or a
+   photo-transfer app).
+2. Plug the camera into the phone with a USB-C OTG cable, switch it on, and
+   in **Guider** press **DSLR (USB)**. Allow the app to use the camera.
+3. The camera card shows the **Shutter** and **ISO** lists the camera
+   offers (up to 30 s; no Bulb). Start around 2 s at ISO 1600, and press
+   **Take a picture** to check that stars show.
+4. While connected, the camera saves JPEGs to the phone instead of RAW;
+   its own setting is put back when you disconnect.
+5. The pixel scale comes from the picture (the lens's focal length and the
+   sensor's pixel size). A manual or adapted lens records no focal length:
+   set it in **Board → Polar alignment → DSLR lens focal length**.
+
+Unplugging the camera while connected disconnects it with a message; the
+mount stays connected.
 
 ### Step 7: Fit, frame and focus the main camera
 
@@ -300,13 +321,38 @@ location and how long the session has been tracking.
 3. Hold the connection chip for 3 seconds to disconnect.
 4. Turn off the power.
 
+## Optional: Check the tracking
+
+> *Tried on the emulator with the mocks only; not yet on the sky.*
+
+The setup wizard's **Check the tracking** step (and **Guider → Drift**)
+solves a picture every 10 seconds for a few minutes while the mount tracks,
+and says from the drift how well the mount is polar aligned and how
+accurately RA tracks. Northern hemisphere only, for now.
+
+1. In the wizard, choose **On the meridian** (azimuth and tracking rate) or
+   **Low in the east** (altitude), and press **GOTO test position**.
+2. Pick a duration (longer is more precise) and press **Run**. The first
+   picture syncs the mount. **Stop** keeps what was measured so far.
+3. The result card gives the polar error with its uncertainty, the
+   tracking rate, the frame scatter, any jumps (belt slips, a snagged
+   cable) and the trail per exposure. A second run at the other position
+   is assessed with the first; the 3-point run's result fills in what one
+   position can't measure.
+
+With a DSLR the pictures come as often as the camera allows (its shutter,
+the download and the decode): the card says how many pictures a run will
+take before you start, since each is a shutter actuation.
+
 ## Optional: Check your steps per degree
 
 ### By measurement
 
-The setup wizard's **Calibrate the steppers** step jogs an axis between two
-marks a known angle apart (RA: home to the +1 h mark; DEC: home to the next
-strut) and divides the steps the board counted by that angle.
+The setup wizard's **Check the steps per degree** step first checks the
+board's values: it turns each axis by a known angle from Home (RA to the
++1 h mark, DEC to the next strut) and you say whether it stopped on its mark.
+If one didn't, it measures it: you jog the axis between the two marks and it
+divides the steps the board counted by that angle.
 
 ### With the OAG camera
 
@@ -351,7 +397,8 @@ them.
 |---|---|
 | Slew is greyed out, or a message says Set Home first | The mount needs step 4. This comes back after every connection. |
 | The amber home banner came back during a session | The mount disconnected. Redo steps 4 and 8; the polar alignment is still good if the mount didn't move. |
-| **OAT board over USB** finds nothing | Check the OTG cable and the mount's power, and accept Android's permission request. |
+| **OAT board over USB** finds nothing, or connecting fails | The Connect sheet says why, at its top. Check the OTG cable and the mount's power, and accept Android's permission request. |
+| **USB Camera** doesn't connect | The Guider's message says why: no camera found, the camera didn't open, or the permission was refused. Check the cable, and accept Android's permission request. |
 | A large time difference at every connect | Normal. See step 3. |
 | A jog does nothing, with **⚠ LIMIT** on the arrow | DEC is at a limit. Jog the other way, or change the limit (step 5). |
 | A solve fails | Check that stars show and are in focus, and that the sky is clear. A solve that finds nothing is retried by itself. Check Board → Plate-solving index files. If the message says the search stopped at its time limit and the phone is slow, raise **Solve time limit** there. |

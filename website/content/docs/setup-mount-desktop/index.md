@@ -33,7 +33,7 @@ hemisphere are noted where they matter.
 - A compass, and a spirit level or a phone level app
 - Your main camera, and whatever software you normally use to control it
 - Optionally, for plate-solved polar alignment: an OpenAstroGuider (OAG)
-  camera, or, on Linux or macOS, a DSLR on a lens, connected by USB
+  camera, or a DSLR on a lens, connected by USB (on Windows, a Canon EOS only)
 
 **What the app does not do:** it does not control your main camera (except to
 take polar-alignment pictures, if you use your DSLR for that), and it does
@@ -42,71 +42,13 @@ framing, focusing and taking pictures.
 
 ## The setup wizard
 
-The app can walk you through steps 1 to 6 and 8 below, one at a time. It
-offers to at startup, and the **Setup wizard** button at the bottom of the
-dashboard opens it at any time. [The setup wizard guide](../setup-wizard-desktop/)
-walks through each step with screenshots.
-
-> *Not yet tested on a real mount.* The wizard was checked against the
-> app's simulated mount only. Keep a hand near **Stop**.
-
-Each step is a card. The current one shows its instructions and only the
-controls it needs; done steps fold into one line saying what was done, and
-**edit** reopens them. **Stop** is at the top right on every step, and
-**Space** presses it. The arrow keys move the mount on the steps that have
-a jog pad.
-
-1. **Point the mount north** and **Level side to side**: done by hand,
-   then **I've done this**.
-2. **Connect**: pick the port and press **Connect**.
-3. **Check the motor directions** (optional): standing behind the mount,
-   hold each arrow and say which way the axis turned. ▲ should raise the
-   camera lens; ▶ (East) should turn the RA ring clockwise
-   (counterclockwise in the southern hemisphere). A wrong answer shows the
-   fix: `DEC_INVERT_DIR` or `RA_INVERT_DIR` in the firmware's
-   configuration, or the stepper's wiring.
-4. **Time & location**: check your location, then **Apply to the board**
-   to give the board this computer's time and location.
-5. **Set Home**: pick a **Rate**, hold the arrows until the home marks line up, then
-   hold **Set Home** for 3 seconds. The wizard moves on by itself.
-6. **Calibrate the steppers** (optional): RA, then DEC, as in
-   "Check your steps per degree" below. **Apply** asks before it writes to
-   the board, and **Return to Home** moves the axis back by the steps it
-   counted.
-7. **DEC limits** (optional): jog DEC to where the camera must stop, then
-   **Set the upper limit here** or **Set the lower limit here** (only the
-   one for the side you are on is available).
-8. **Polar align** (optional if you have no guide camera or DSLR): connect the
-   camera, **Point DEC 30° away from the pole**, then
-   **Start 3-point run**, adjust, and run again until the error is small.
-   The mount goes back to the start after each run (**Go back to the start
-   position after the run**, checked by default; otherwise **Back to 3-point
-   run start position**). If a point won't solve, **Start position +5° RA**
-   moves the start along RA.
-9. **Refine the calibration (plate solving)** (optional, needs the camera
-   and a clear sky): the steps per degree measured on the sky, much more
-   precisely than with the marks in step 6. The board sets its tracking
-   speed from the RA value, so 0.1 % off drifts about 50″ an hour. Press
-   **GOTO the calibration position** (low on the meridian: RA can't be
-   measured above Dec 60°), then **Calibrate RA** and **Calibrate DEC**, as
-   in "With the OAG camera" below (a DSLR works too). Apply each result or skip it. A change above
-   1 % from the board's value means a configuration problem, not something
-   to calibrate. *Not yet tested on a real mount.*
-10. **Check the tracking** (optional, needs the guide camera; northern
-   hemisphere only): press **GOTO test position**, pick a duration and press
-   **Run**. The app points just east of the meridian, syncs the mount on its
-   first picture (so your first GOTO lands where it should), then tracks
-   while it solves a picture every 10 seconds. The result tells how far the
-   axis is from the pole, how accurately RA tracks, and how far the GOTO from
-   Home landed. If the 3-point run was skipped, it suggests a second run
-   **Low in the east** for the altitude error. Nothing is written to the
-   board. See "Method B" below for what each line means.
-11. **Summary**: what was sent to the board, and what lasts only until you
-    disconnect.
-
-**Exit to app** closes the wizard and keeps your place: it reopens at the
-same step. If the mount was disconnected in between, it goes back to
-**Connect** first, since reconnecting restarts the board.
+This page sets the mount up from the app's main window, using its features
+yourself, in the order that works best. The app also has a **setup wizard**
+that takes you through the same setup one step at a time, until the mount is
+ready for your first pictures. It offers itself at startup, and the **Setup
+wizard** button at the bottom of the dashboard opens it at any time. To use
+the wizard, follow [The setup wizard (desktop app)](../setup-wizard-desktop/)
+instead; come back here for the rest of the night.
 
 ## Before your first night
 
@@ -275,8 +217,8 @@ If you need to change a limit, there are two ways.
 ### Step 6: Polar align precisely
 
 This is the most important step for sharp stars. Both methods in the app use the
-OAG camera, and plate solving also works with a DSLR on Linux or macOS (see
-[With a DSLR](#with-a-dslr-instead-of-the-oag-linux-and-macos) below). Start with plate
+OAG camera, and plate solving also works with a DSLR (see
+[With a DSLR](#with-a-dslr-instead-of-the-oag) below). Start with plate
 solving: it measures both errors in about a minute.
 The drift check is slower and measures one error per run, but it is an
 independent check.
@@ -292,7 +234,7 @@ calculates where the mount's axis really points.
 1. Press **Plate Solve**.
 2. In the Camera panel, select your camera under **Device**, and press
    **Connect**. The live preview starts by itself. (With a DSLR, read
-   [With a DSLR](#with-a-dslr-instead-of-the-oag-linux-and-macos) first.)
+   [With a DSLR](#with-a-dslr-instead-of-the-oag) first.)
 3. Using the Jog pad, move DEC about 30° away from the pole, so that the dashboard's
    Current Position reads a Dec of around +60°. Near the pole the three pictures
    would be too close together to use.
@@ -308,8 +250,10 @@ calculates where the mount's axis really points.
    as they are.
 7. Press **Start 3-point run**, and wait. The three points fill in as it goes.
    **Abort** cancels the run.
-8. Read the **altitude** and **azimuth** lines of the result (in the Result box at
-   the bottom of the Plate Solve panel), and make the corrections on the mount.
+8. The mount stays at point 3, and the **Live adjustment** numbers appear
+   under the Result box: the altitude, azimuth and total error, updated every
+   few seconds from a new picture. Make the corrections on the mount while
+   watching them, without moving RA or DEC.
    A is the rear corner (away from the pole), B and C the two front corners.
    - **Altitude:** turn the M14 nut on A by the turns shown, **CW** (clockwise:
      raises A, lowers the axis) or **CCW** (counterclockwise: lowers A, raises
@@ -318,9 +262,18 @@ calculates where the mount's axis really points.
      or **W**, pivoting the whole mount around A.
 
    These directions were confirmed on a real mount in the northern hemisphere:
-   four runs took the error from 8° to 0.03°. Expect a few runs, each with
-   smaller corrections.
-9. Press **Start 3-point run** again, and repeat until the `total` error is small.
+   four runs took the error from 8° to 0.03°. The arrow next to B and C is as
+   seen standing behind the mount, facing the pole.
+9. Keep adjusting until the total says **✓ within the target**; the app beeps
+   once when you get there. One reading can be off, so wait for 2 or 3 in a row
+   within the target. The target is 0.1° unless you give your imaging
+   setup in **App settings → Polar alignment**: focal length, pixel size and
+   longest unguided exposure. It is then the error whose drift stays under one
+   pixel over that exposure.
+10. Press **Check with a run** to confirm with a new run. It runs back from
+    where the mount is, turning RA the other way, so there is no trip to the
+    start. If its result isn't within the target, adjust again with the live
+    numbers. **Done adjusting** ends the live numbers without a run.
 
 Two cautions about these numbers:
 
@@ -333,12 +286,24 @@ Two cautions about these numbers:
 
 Make sure the front stays level as you make these adjustments.
 
-#### With a DSLR instead of the OAG (Linux and macOS)
+#### With a DSLR instead of the OAG
 
 The 3-point run works the same with a DSLR on a lens, for example the camera
 you take your pictures with. The app takes one picture per point instead of
-watching a live preview. Linux and macOS (on macOS, only when running the
-app from source for now: the `.dmg` doesn't carry the camera libraries yet).
+watching a live preview. On Linux and macOS it works with most DSLRs
+(through libgphoto2); on Windows, with a Canon EOS only.
+
+On Windows:
+
+- Nothing to install: the app talks to the camera through Windows' own
+  camera driver, without Canon's software. Only a Canon EOS is listed, as
+  `<model> (Windows PTP)`. It has been tried on an EOS 600D (Rebel T3i) only.
+- Close EOS Utility, and any window that opened to import pictures when the
+  camera was plugged in: **Connect** says the camera is busy while another
+  program has it.
+- Pictures are JPEG only (Windows has no RAW reader in the app, so **RAW**
+  is greyed out). A camera set to RAW is switched to its largest, finest
+  JPEG while connected, and back on **Disconnect**.
 
 On a Mac:
 
@@ -352,7 +317,7 @@ On a Mac:
 
 Before the night:
 
-- The app needs **libgphoto2**, which most Linux desktops already have. If it
+- On Linux the app needs **libgphoto2**, which most desktops already have. If it
   is missing, the Device list says what to install (Debian and Ubuntu:
   `sudo apt install libgphoto2-6t64`, or `libgphoto2-6` on older releases).
 - Set the camera's mode dial to **M** (manual), the lens to **MF** (manual
@@ -381,8 +346,8 @@ On the night:
 6. Carry on from step 3 of Method A. **Plate solve** under the picture solves
    the last picture; **Take a picture** takes a new one.
 
-While it is connected, the app sets the camera to keep pictures in its memory,
-not on the card. **Picture format** chooses RAW or JPEG, whatever the camera
+While it is connected, the app sets the camera to keep pictures in its memory
+(on Windows, to send them straight to the computer), not on the card. **Picture format** chooses RAW or JPEG, whatever the camera
 is set to. Keep **RAW (recommended)**: the solver finds fainter stars in it.
 JPEG is about a second faster per picture. RAW pictures are read with LibRaw
 (`sudo apt install libraw23t64`, Fedora: `sudo dnf install LibRaw`), and the
@@ -432,9 +397,8 @@ GOTO done for you.
 6. Repeat until the errors are small. For a small error, run longer: the drift is
    slow (about 0.26″/min per arcminute of error on the meridian).
 
-![Polar Align page in Drift mode: the solved guider frame with star names and
-the RA/Dec grid, the Drift Check panel with its duration buttons, the drift
-plot and the result](img/drift.png)
+![Polar Align page in Drift mode: the guider frame, the Drift Check panel
+with its duration buttons, the drift plot and the result](img/drift.png)
 
 > *Not yet tested on a real mount.*
 
@@ -539,9 +503,9 @@ the mount: the +1 h mark on the RA ring, and the struts on the DEC axis.
 
 1. Jog to the home marks and press **Set Home**. Open **Board settings** and find
    **Steps / Degree by measurement** in the Calibration panel.
-2. Pick **RA** (15°: Home to the +1 h mark) or **DEC** (−45°: Home to the next
-   strut, down). Press **Start here**. This also turns tracking off, so it
-   can't turn the RA axis behind the count.
+2. Pick **RA** (15°: Home to the +1 h mark, with **Move −**) or **DEC** (45°:
+   Home to the next strut, up toward the zenith, with **Move +**). Press **Start here**. This also
+   turns tracking off, so it can't turn the RA axis behind the count.
 3. Hold **Move +** or **Move −**; the mount moves only while you hold it. Use a
    fast **Rate** first, then rate 1 or 2 to stop exactly on the mark.
 4. Read **Measured**: the steps the board counted divided by the angle, with

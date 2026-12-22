@@ -10,7 +10,7 @@ This is the home page for a set of various utilities I wrote to support my begin
 |---|---|
 |**oatcontrol_xplatform**|an OATcontrol-like app for macOS, Linux and Android|
 |**libcoat**|a generic SDK to control the the OAT mount using the USB LX200 protocol.<br/>Use to build your own application, like oatcontrol_xplatform|
-|**basic_dslr_capture**|a app to control a DSLR with USB.<br/>It uses the official EDSDK for Canon camera and the generic libgphoto2 for other makes|
+|**SCRAP - Simple Camera Remote for AstroPhoto**|a app to control a DSLR with USB.<br/>It uses the official EDSDK for Canon camera and the generic libgphoto2 for other makes|
 |**astroberry_wifi**|support of the wifi USB dongle for astroberry.<br/>Use it to access internet while using the onboard wifi to connect to the astroberry.<br/>Avoid using a portable router|
 |oatcontrol_py|An unmaintained pure Python version of _oatcontrol_xplatform_ <br/>(pySerial, Textual, tkinter)|
 
@@ -89,6 +89,13 @@ mount (`oatctl --mock`). New features go to oatcontrol_xplatform first.
 
 ## Cameras
 
+### 📷 [SCRAP (Simple Camera Remote for AstroPhoto)](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
+
+A simple remote for a DSLR or mirrorless camera over USB (libgphoto2, PTP,
+Canon EDSDK, INDI): live preview, ISO, shutter, aperture and focus, capture, and
+save with renaming. It runs on macOS, Linux and Windows. For the field, a headless bridge runs on a Raspberry Pi and an
+Android app drives it over Bluetooth.
+
 ### 🎯 [indi-openastroguider](https://framagit.org/openastrotracker_stuff/indi-openastroguider)
 
 An INDI driver for the OpenAstroGuider (OAG) guide camera, so it appears as
@@ -96,13 +103,6 @@ An INDI driver for the OpenAstroGuider (OAG) guide camera, so it appears as
 V4L2 driver by hand. It supports exposures longer than the 500 ms UVC limit
 and the standard gain property. Status: proof of concept, Linux only.
 
-### 📷 [basic_dslr_capture](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
-
-A simple remote for a DSLR or mirrorless camera over USB (libgphoto2 or
-Canon EDSDK): live preview, ISO, shutter, aperture and focus, capture, and
-save with renaming. It runs on macOS, Linux and Windows (Canon only on
-Windows). For the field, a headless bridge runs on a Raspberry Pi and an
-Android app drives it over Bluetooth.
 
 ## Raspberry Pi
 
