@@ -27,10 +27,10 @@ This is a Linux, MacOS and Android front-end for OpenAstroTech monts, focused (b
 |oatcontrol_xplatform|version|files|comments|
 |---|---|---|---|
 |README.md||[README.md](https://framagit.org/openastrotracker_stuff/oatcontrol_xplatform/-/blob/main/README.md?ref_type=heads)|
-|macOS (Apple silicon)|0.0.8|[.dmg](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-macos-arm64.dmg)|tested Appe Silicon only|
-|Linux |0.0.8|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-ui-desktop_0.0.8_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-ui-desktop-0.0.8-1.x86_64.rpm)|tested on Linux Mint 22.3|
-|Android|0.0.8|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/oatcontrol-0.0.8-release.apk)||
-|Windows|0.0.8|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/OpenAstroTracker-0.0.8-windows-x64-portable.zip)||
+|macOS (Apple silicon)|0.0.9|[.dmg](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/OpenAstroTracker-0.0.9-macos-arm64.dmg)|tested Appe Silicon only|
+|Linux |0.0.9|[AppImage](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/OpenAstroTracker-0.0.9-x86_64.AppImage),[.deb](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-ui-desktop_0.0.9_amd64.deb),[.rpm](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-ui-desktop-0.0.9-1.x86_64.rpm)|tested on Linux Mint 22.3|
+|Android|0.0.9|[.apk (sideload)](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/oatcontrol-0.0.9-release.apk)||
+|Windows|0.0.9|[setup](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/OpenAstroTracker-0.0.9-windows-x64-setup.exe), [portable .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/OpenAstroTracker-0.0.9-windows-x64-portable.zip)||
 
 User guides (version 0.0.7):
 
@@ -66,10 +66,10 @@ This generic library is an option for you. it is written in C, so it will be eas
 |platform|version|comments|
 |---|---|---|
 |README.md||[README.md](https://framagit.org/openastrotracker_stuff/coat_lib/-/blob/main/README.md?ref_type=heads)|
-|Windows|0.0.8|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-core-sdk-0.0.8-windows-x64.zip)|
-|Linux|0.0.8|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-core-sdk-0.0.8-linux-x86_64.tar.gz)|
-|macOS (Apple silicon)|0.0.8|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-core-sdk-0.0.8-macos-arm64.tar.gz)|
-|Android|0.0.8|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.8/coat-board-0.0.8-release.aar)|
+|Windows|0.0.9|[SDK .zip](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-core-sdk-0.0.9-windows-x64.zip)|
+|Linux|0.0.9|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-core-sdk-0.0.9-linux-x86_64.tar.gz)|
+|macOS (Apple silicon)|0.0.9|[SDK tar.gz](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-core-sdk-0.0.9-macos-arm64.tar.gz)|
+|Android|0.0.9|[SDK .aar](https://github.com/pbarthelemy/openastrotracker_and_more/releases/download/0.0.9/coat-board-0.0.9-release.aar)|
 
 The libraries behind those apps, under the LGPL so you can build your own
 front-end:
