@@ -83,20 +83,25 @@ front-end:
 
 ### 🐍 [oatcontrol_py](https://framagit.org/openastrotracker_stuff/oatcontrol_py)
 
+source code (gitlab repo): [oatcontrol_py on framagit.org](https://framagit.org/openastrotracker_stuff/oatcontrol_py)
+
 The original, unmaintained, pure-Python UI (Textual, tkinter) for the OAT over USB serial.
-It still works, needs only `pyserial` and `textual`, and has a simulated
-mount (`oatctl --mock`). New features go to oatcontrol_xplatform first.
+It still works, needs only `pyserial` and `textual`. New features go to oatcontrol_xplatform only.
 
 ## Cameras
 
 ### 📷 [SCRAP (Simple Camera Remote for AstroPhoto)](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
 
+source code (gitlab repo): [basic_dslr_capture on framagit.org](https://framagit.org/openastrotracker_stuff/basic_dslr_capture)
+
 A simple remote for a DSLR or mirrorless camera over USB (libgphoto2, PTP,
 Canon EDSDK, INDI): live preview, ISO, shutter, aperture and focus, capture, and
-save with renaming. It runs on macOS, Linux and Windows. For the field, a headless bridge runs on a Raspberry Pi and an
+save with renaming. The only "advanced" feature is a helper for focusing with a Bahtinov filter. It runs on macOS, Linux and Windows. For the field, a headless bridge runs on a Raspberry Pi and an
 Android app drives it over Bluetooth.
 
 ### 🎯 [indi-openastroguider](https://framagit.org/openastrotracker_stuff/indi-openastroguider)
+
+source code (gitlab repo): [indi-openastroguider on framagit.org](https://framagit.org/openastrotracker_stuff/indi-openastroguider)
 
 An INDI driver for the OpenAstroGuider (OAG) guide camera, so it appears as
 `OpenAstroGuider` in KStars/Ekos and PHD2 without setting up the generic
@@ -107,6 +112,8 @@ and the standard gain property. Status: proof of concept, Linux only.
 ## Raspberry Pi
 
 ### 📶 [astroberry_wifi](https://framagit.org/openastrotracker_stuff/astroberry_wifi)
+
+source code (gitlab repo): [astroberry_wifi on framagit.org](https://framagit.org/openastrotracker_stuff/astroberry_wifi)
 
 A terminal tool for Astroberry on a Raspberry Pi 4 or 5. It adds internet
 access through a USB WiFi dongle while the Pi's own access point keeps
